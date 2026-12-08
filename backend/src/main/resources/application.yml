@@ -1,0 +1,17 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:h2:file:./data/spendwise
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+advisor:
+  service:
+    # Base URL of the Python advisor service. Leave empty to show the savings math without tips.
+    url: ${ADVISOR_SERVICE_URL:}
