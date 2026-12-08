@@ -1,5 +1,2 @@
 .env
 .DS_Store
-backend/.gitignore
-web/.gitignore
-advisor-service/.gitignore
