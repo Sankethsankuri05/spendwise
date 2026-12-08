@@ -1,0 +1,30 @@
+services:
+  advisor:
+    build: ./advisor-service
+    environment:
+      # Optional. Without a key the advisor gives rule-based tips instead of AI-written ones.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-sonnet-5-5}
+    ports:
+      - "8000:8000"
+
+  backend:
+    build: ./backend
+    environment:
+      ADVISOR_SERVICE_URL: http://advisor:8000
+    volumes:
+      - spendwise-data:/app/data
+    ports:
+      - "8080:8080"
+    depends_on:
+      - advisor
+
+  web:
+    build: ./web
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  spendwise-data:
